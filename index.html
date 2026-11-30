@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Голонасінні нашої місцевості</title>
+    <style>
+        body { margin: 0; overflow: hidden; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #000000; color: white; }
+        
+        #canvas-container { position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 1; }
+        
+        .slide-container { 
+            position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; 
+            z-index: 2; display: flex; justify-content: flex-start; align-items: center; 
+            padding-left: 8%; pointer-events: none; perspective: 1000px; overflow: hidden;
+        }
+        
+        .slide { 
+            background: rgba(10, 15, 30, 0.85); backdrop-filter: blur(15px); 
+            border: 1px solid rgba(0, 210, 255, 0.4); border-radius: 20px; 
+            padding: 25px 30px; width: 85%; max-width: 500px; 
+            opacity: 0; pointer-events: none; position: absolute; 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.9); max-height: 75vh; 
+            overflow-y: auto; overflow-x: hidden; 
+            transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.7s ease;
+        }
+
+        .slide::-webkit-scrollbar { width: 0px; }
+        .slide.active { opacity: 1; transform: translateX(0) translateY(0) scale(1) !important; pointer-events: auto; z-index: 10; }
+
+        .fly-left { opacity: 0; transform: translateX(-150%) scale(0.8); }
+        .fly-right { opacity: 0; transform: translateX(150%) scale(0.8); }
+        .fly-up { opacity: 0; transform: translateY(-150%) scale(0.8); }
+        .fly-down { opacity: 0; transform: translateY(150%) scale(0.8); }
+        
+        h1 { color: #00d2ff; margin-top: 0; font-size: 1.7em; text-shadow: 0 0 10px rgba(0,210,255,0.5); text-align: center; }
+        h2 { color: #3a7bd5; font-size: 1.4em; margin-top: 0; margin-bottom: 15px; text-align: center;}
+        p { font-size: 1em; line-height: 1.5; color: #e0e0e0; margin-bottom: 10px; text-align: left;}
+        ul { font-size: 1em; line-height: 1.6; padding-left: 20px; color: #e0e0e0; margin-bottom: 15px; text-align: left;}
+        li { margin-bottom: 8px; }
+        li::marker { color: #00d2ff; }
+        
+        .slide-icon {
+            font-size: 80px; text-align: center; margin-top: 10px; margin-bottom: 10px;
+            filter: drop-shadow(0 0 15px rgba(0, 210, 255, 0.8));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
+
+        .nav-buttons { position: fixed; bottom: 20px; left: 0; width: 100%; display: flex; justify-content: center; gap: 20px; z-index: 9999; }
+        button { background: rgba(0, 210, 255, 0.8); border: 2px solid #00d2ff; color: #000000; padding: 12px 30px; font-size: 1.1em; border-radius: 30px; cursor: pointer; font-weight: bold; box-shadow: 0 0 15px rgba(0,210,255,0.5); transition: 0.3s; }
+        button:hover { background: #00d2ff; box-shadow: 0 0 25px rgba(0,210,255,0.9); }
+
+        @media (max-width: 768px) {
+            .slide-container { justify-content: center; align-items: flex-start; padding-left: 0; padding-top: 20px; }
+            .slide { max-width: 90%; padding: 15px 20px; max-height: 60vh; }
+            h1 { font-size: 1.4em; } h2 { font-size: 1.2em; } .slide-icon { font-size: 50px; }
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+    <div id="canvas-container"></div>
+
+    <div class="slide-container">
+        <!-- Слайд 1: Титульный -->
+        <div class="slide active">
+            <h1>Голонасінні нашої місцевості</h1>
+            <h2>Проєкт з біології</h2>
+            <p><b>Виконав:</b> учень 7-В класу<br><b>Маслов Максим</b></p>
+            <p>Дослідження різноманітності та значення голонасінних рослин.</p>
+        </div>
+
+        <!-- Слайд 2: Туя -->
+        <div class="slide">
+            <h2>Туя (Thuja)</h2>
+            <p><b>Місце:</b> прибудинкова територія</p>
+            <ul>
+                <li>Вічнозелене хвойне дерево або кущ.</li>
+                <li>Листки у вигляді лусок.</li>
+                <li>Шишки дрібні, довгасті.</li>
+                <li>Широко використовується для озеленення та створення живоплотів.</li>
+            </ul>
+            <div class="slide-icon">🌲</div>
+        </div>
+
+        <!-- Слайд 3: Ель -->
+        <div class="slide">
+            <h2>Ялина (Picea)</h2>
+            <p><b>Місце:</b> приватний сектор / парк</p>
+            <ul>
+                <li>Вічнозелене хвойне дерево з конусоподібною кроною.</li>
+                <li>Голки (хвоя) жорсткі, розташовані поодиноко.</li>
+                <li>Шишки звисають донизу.</li>
+                <li>Має велике значення для лісового господарства.</li>
+            </ul>
+            <div class="slide-icon">🎄</div>
+        </div>
+
+        <!-- Слайд 4: Тополь -->
+        <div class="slide">
+            <h2>Тополя (Populus)</h2>
+            <p><b>Місце:</b> вулиці міста</p>
+            <ul>
+                <li>Листопадне дерево (покритонасінне), але часто росте поряд з хвойними.</li>
+                <li>Має характерну тріщинувату кору (як на фото).</li>
+                <li>Швидко росте, використовується для озеленення та очищення повітря.</li>
+                <li>Навесні утворює пух, який може викликати алергію.</li>
+            </ul>
+            <div class="slide-icon">🌳</div>
+        </div>
+
+        <!-- Слайд 5: Значення голонасінних -->
+        <div class="slide">
+            <h2>Значення голонасінних</h2>
+            <ul>
+                <li>Виділяють кисень та очищують повітря.</li>
+                <li>Є домівкою для багатьох тварин.</li>
+                <li>Деревина використовується в будівництві.</li>
+                <li>Захищають ґрунти від ерозії.</li>
+            </ul>
+            <div class="slide-icon">🌍</div>
+        </div>
+
+        <!-- Слайд 6: Висновок -->
+        <div class="slide">
+            <h2>Висновок</h2>
+            <p>Голонасінні рослини є важливою частиною нашої екосистеми. Вони прикрашають наші вулиці, очищують повітря та забезпечують людство цінними ресурсами.</p>
+            <p style="text-align: center; margin-top: 20px; font-size: 1.5em; color: #00d2ff;"><b>Дякую за увагу!</b></p>
+        </div>
+    </div>
+
+    <div class="nav-buttons">
+        <button onclick="changeSlide(-1)">← Назад</button>
+        <button onclick="changeSlide(1)">Вперед →</button>
+    </div>
+
+    <script>
+        // --- 3D СЦЕНА: КОСМОС И ЗЕМЛЯ (БЕЗ СПУТНИКОВ) ---
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+        // 1. Земля
+        const earthGroup = new THREE.Group();
+        const earthGeometry = new THREE.SphereGeometry(12, 64, 64);
+        const textureLoader = new THREE.TextureLoader();
+        const earthTexture = textureLoader.load('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg');
+        
+        const earthMaterial = new THREE.MeshPhongMaterial({ map: earthTexture, bumpScale: 0.05, emissive: 0x111122 });
+        const earth = new THREE.Mesh(earthGeometry, earthMaterial);
+        
+        if (window.innerWidth > 768) {
+            earthGroup.position.x = 15;
+            earthGroup.position.y = 0;
+        } else {
+            earthGroup.position.x = 0;
+            earthGroup.position.y = -15; 
+        }
+        earthGroup.add(earth);
+        scene.add(earthGroup);
+
+        // 2. Звездное небо
+        const starsGeometry = new THREE.BufferGeometry();
+        const starsCount = 4000;
+        const starsPos = new Float32Array(starsCount * 3);
+        for(let i = 0; i < starsCount * 3; i++) { starsPos[i] = (Math.random() - 0.5) * 300; }
+        starsGeometry.setAttribute('position', new THREE.BufferAttribute(starsPos, 3));
+        const starsMaterial = new THREE.PointsMaterial({ size: 0.4, color: 0xffffff, transparent: true, opacity: 0.8 });
+        const stars = new THREE.Points(starsGeometry, starsMaterial);
+        scene.add(stars);
+
+        // 3. Освещение
+        scene.add(new THREE.AmbientLight(0x333344, 1.5)); 
+        const sunLight = new THREE.DirectionalLight(0xffffff, 2);
+        sunLight.position.set(20, 10, 20);
+        scene.add(sunLight);
+
+        camera.position.z = 35;
+
+        // --- АНИМАЦИЯ ---
+        function animate() {
+            requestAnimationFrame(animate);
+            earth.rotation.y += 0.0015;
+            stars.rotation.y += 0.0001;
+
+            if (window.innerWidth > 768) {
+                camera.position.x = Math.sin(Date.now() * 0.0005) * 3; 
+                camera.position.y = Math.sin(Date.now() * 0.0003) * 2;  
+            } else {
+                camera.position.x = Math.sin(Date.now() * 0.0005) * 2;  
+                camera.position.y = Math.sin(Date.now() * 0.0003) * 2 + 5; 
+            }
+            camera.lookAt(0, 0, 0);
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // --- ЛОГИКА ПЕРЕЛИСТЫВАНИЯ ---
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+
+        function changeSlide(direction) {
+            const oldSlide = slides[currentSlide];
+            let exitClass = currentSlide % 2 === 0 ? (direction > 0 ? 'fly-left' : 'fly-right') : (direction > 0 ? 'fly-down' : 'fly-up');
+            oldSlide.classList.remove('active');
+            oldSlide.classList.add(exitClass);
+            setTimeout(() => oldSlide.classList.remove(exitClass), 700);
+
+            currentSlide = (currentSlide + direction + slides.length) % slides.length;
+            
+            const newSlide = slides[currentSlide];
+            let enterClass = currentSlide % 2 === 0 ? (direction > 0 ? 'fly-right' : 'fly-left') : (direction > 0 ? 'fly-up' : 'fly-down');
+            newSlide.classList.add(enterClass);
+            
+            setTimeout(() => {
+                newSlide.classList.remove(enterClass);
+                newSlide.classList.add('active'); 
+            }, 50);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') changeSlide(1);
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+        });
+    </script>
+</body>
+</html>
