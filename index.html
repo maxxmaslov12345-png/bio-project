@@ -39,14 +39,28 @@
         ul { font-size: 1em; line-height: 1.6; padding-left: 20px; color: #e0e0e0; margin-bottom: 15px; text-align: left;}
         li { margin-bottom: 8px; }
         li::marker { color: #00d2ff; }
-        
-        .slide-icon {
-            font-size: 80px; text-align: center; margin-top: 10px; margin-bottom: 10px;
-            filter: drop-shadow(0 0 15px rgba(0, 210, 255, 0.8));
-            animation: float 3s ease-in-out infinite;
+
+        /* Стиль для фото */
+        .slide-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            background-color: #1a1a2e; /* Заглушка, пока грузится */
+            display: block;
         }
 
-        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
+        .photo-caption {
+            text-align: center;
+            font-size: 0.9em;
+            color: #00d2ff;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
 
         .nav-buttons { position: fixed; bottom: 20px; left: 0; width: 100%; display: flex; justify-content: center; gap: 20px; z-index: 9999; }
         button { background: rgba(0, 210, 255, 0.8); border: 2px solid #00d2ff; color: #000000; padding: 12px 30px; font-size: 1.1em; border-radius: 30px; cursor: pointer; font-weight: bold; box-shadow: 0 0 15px rgba(0,210,255,0.5); transition: 0.3s; }
@@ -54,8 +68,9 @@
 
         @media (max-width: 768px) {
             .slide-container { justify-content: center; align-items: flex-start; padding-left: 0; padding-top: 20px; }
-            .slide { max-width: 90%; padding: 15px 20px; max-height: 60vh; }
-            h1 { font-size: 1.4em; } h2 { font-size: 1.2em; } .slide-icon { font-size: 50px; }
+            .slide { max-width: 90%; padding: 15px 20px; max-height: 65vh; }
+            h1 { font-size: 1.4em; } h2 { font-size: 1.2em; }
+            .slide-img { height: 150px; }
         }
     </style>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -65,69 +80,60 @@
     <div id="canvas-container"></div>
 
     <div class="slide-container">
-        <!-- Слайд 1: Титульный -->
+        <!-- Слайд 1 -->
         <div class="slide active">
             <h1>Голонасінні нашої місцевості</h1>
             <h2>Проєкт з біології</h2>
             <p><b>Виконав:</b> учень 7-В класу<br><b>Маслов Максим</b></p>
-            <p>Дослідження різноманітності та значення голонасінних рослин.</p>
+            <p>Дослідження різноманітності, життєвого циклу та значення голонасінних рослин на прикладі смт. Світле, м. Одеса.</p>
         </div>
 
         <!-- Слайд 2: Туя -->
         <div class="slide">
             <h2>Туя (Thuja)</h2>
-            <p><b>Місце:</b> прибудинкова територія</p>
+            <p><b>Місце:</b> смт. Світле, м. Одеса</p>
             <ul>
                 <li>Вічнозелене хвойне дерево або кущ.</li>
                 <li>Листки у вигляді лусок.</li>
-                <li>Шишки дрібні, довгасті.</li>
-                <li>Широко використовується для озеленення та створення живоплотів.</li>
+                <li>Широко використовується для озеленення та живоплотів.</li>
             </ul>
-            <div class="slide-icon">🌲</div>
+            <!-- ВСТАВЬ СЮДА СВОЕ ФОТО ТУИ -->
+            <img src="tuya.jpg" class="slide-img" alt="Туя">
+            <div class="photo-caption">Туя біля будинку (смт. Світле)</div>
         </div>
 
         <!-- Слайд 3: Ель -->
         <div class="slide">
             <h2>Ялина (Picea)</h2>
-            <p><b>Місце:</b> приватний сектор / парк</p>
+            <p><b>Місце:</b> смт. Світле, м. Одеса</p>
             <ul>
                 <li>Вічнозелене хвойне дерево з конусоподібною кроною.</li>
                 <li>Голки (хвоя) жорсткі, розташовані поодиноко.</li>
                 <li>Шишки звисають донизу.</li>
-                <li>Має велике значення для лісового господарства.</li>
             </ul>
-            <div class="slide-icon">🎄</div>
+            <!-- ВСТАВЬ СЮДА СВОЕ ФОТО ЕЛИ -->
+            <img src="el.jpg" class="slide-img" alt="Ялина">
+            <div class="photo-caption">Ялина на подвір'ї (смт. Світле)</div>
         </div>
 
         <!-- Слайд 4: Тополь -->
         <div class="slide">
             <h2>Тополя (Populus)</h2>
-            <p><b>Місце:</b> вулиці міста</p>
+            <p><b>Місце:</b> смт. Світле, м. Одеса</p>
             <ul>
-                <li>Листопадне дерево (покритонасінне), але часто росте поряд з хвойними.</li>
-                <li>Має характерну тріщинувату кору (як на фото).</li>
-                <li>Швидко росте, використовується для озеленення та очищення повітря.</li>
-                <li>Навесні утворює пух, який може викликати алергію.</li>
+                <li>Листопадне дерево, яке часто росте поряд з хвойними.</li>
+                <li>Має характерну тріщинувату кору.</li>
+                <li>Використовується для озеленення та очищення повітря.</li>
             </ul>
-            <div class="slide-icon">🌳</div>
+            <!-- ВСТАВЬ СЮДА СВОЕ ФОТО ТОПОЛЯ -->
+            <img src="topol.jpg" class="slide-img" alt="Тополя">
+            <div class="photo-caption">Кора тополі (вулиця в смт. Світле)</div>
         </div>
 
-        <!-- Слайд 5: Значення голонасінних -->
-        <div class="slide">
-            <h2>Значення голонасінних</h2>
-            <ul>
-                <li>Виділяють кисень та очищують повітря.</li>
-                <li>Є домівкою для багатьох тварин.</li>
-                <li>Деревина використовується в будівництві.</li>
-                <li>Захищають ґрунти від ерозії.</li>
-            </ul>
-            <div class="slide-icon">🌍</div>
-        </div>
-
-        <!-- Слайд 6: Висновок -->
+        <!-- Слайд 5: Висновок -->
         <div class="slide">
             <h2>Висновок</h2>
-            <p>Голонасінні рослини є важливою частиною нашої екосистеми. Вони прикрашають наші вулиці, очищують повітря та забезпечують людство цінними ресурсами.</p>
+            <p>Голонасінні рослини є важливою частиною екосистеми нашої місцевості. Вони прикрашають вулиці, очищують повітря та забезпечують людство цінними ресурсами.</p>
             <p style="text-align: center; margin-top: 20px; font-size: 1.5em; color: #00d2ff;"><b>Дякую за увагу!</b></p>
         </div>
     </div>
@@ -138,7 +144,7 @@
     </div>
 
     <script>
-        // --- 3D СЦЕНА: КОСМОС И ЗЕМЛЯ (БЕЗ СПУТНИКОВ) ---
+        // --- 3D СЦЕНА: КОСМОС И ЗЕМЛЯ ---
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
         const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
@@ -147,7 +153,6 @@
         renderer.setPixelRatio(window.devicePixelRatio);
         document.getElementById('canvas-container').appendChild(renderer.domElement);
 
-        // 1. Земля
         const earthGroup = new THREE.Group();
         const earthGeometry = new THREE.SphereGeometry(12, 64, 64);
         const textureLoader = new THREE.TextureLoader();
@@ -166,7 +171,6 @@
         earthGroup.add(earth);
         scene.add(earthGroup);
 
-        // 2. Звездное небо
         const starsGeometry = new THREE.BufferGeometry();
         const starsCount = 4000;
         const starsPos = new Float32Array(starsCount * 3);
@@ -176,7 +180,6 @@
         const stars = new THREE.Points(starsGeometry, starsMaterial);
         scene.add(stars);
 
-        // 3. Освещение
         scene.add(new THREE.AmbientLight(0x333344, 1.5)); 
         const sunLight = new THREE.DirectionalLight(0xffffff, 2);
         sunLight.position.set(20, 10, 20);
@@ -184,7 +187,6 @@
 
         camera.position.z = 35;
 
-        // --- АНИМАЦИЯ ---
         function animate() {
             requestAnimationFrame(animate);
             earth.rotation.y += 0.0015;
