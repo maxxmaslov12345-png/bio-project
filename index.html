@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Голонасінні нашої місцевості</title>
     <style>
-        body { margin: 0; overflow: hidden; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #000000; color: white; }
+        body { margin: 0; overflow: hidden; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: radial-gradient(circle at center, #0a1c12 0%, #000000 100%); color: white; }
         
         #canvas-container { position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 1; }
         
@@ -16,8 +16,8 @@
         }
         
         .slide { 
-            background: rgba(10, 15, 30, 0.85); backdrop-filter: blur(15px); 
-            border: 1px solid rgba(0, 210, 255, 0.4); border-radius: 20px; 
+            background: rgba(15, 25, 20, 0.85); backdrop-filter: blur(15px); 
+            border: 1px solid rgba(0, 255, 128, 0.4); border-radius: 20px; 
             padding: 25px 30px; width: 85%; max-width: 500px; 
             opacity: 0; pointer-events: none; position: absolute; 
             box-shadow: 0 20px 50px rgba(0,0,0,0.9); max-height: 75vh; 
@@ -33,44 +33,21 @@
         .fly-up { opacity: 0; transform: translateY(-150%) scale(0.8); }
         .fly-down { opacity: 0; transform: translateY(150%) scale(0.8); }
         
-        h1 { color: #00d2ff; margin-top: 0; font-size: 1.7em; text-shadow: 0 0 10px rgba(0,210,255,0.5); text-align: center; }
-        h2 { color: #3a7bd5; font-size: 1.4em; margin-top: 0; margin-bottom: 15px; text-align: center;}
+        h1 { color: #00ff88; margin-top: 0; font-size: 1.7em; text-shadow: 0 0 10px rgba(0,255,136,0.5); text-align: center; }
+        h2 { color: #2ecc71; font-size: 1.4em; margin-top: 0; margin-bottom: 15px; text-align: center;}
         p { font-size: 1em; line-height: 1.5; color: #e0e0e0; margin-bottom: 10px; text-align: left;}
         ul { font-size: 1em; line-height: 1.6; padding-left: 20px; color: #e0e0e0; margin-bottom: 15px; text-align: left;}
         li { margin-bottom: 8px; }
-        li::marker { color: #00d2ff; }
-
-        /* Стиль для фото */
-        .slide-img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            border-radius: 10px;
-            margin-top: 15px;
-            margin-bottom: 5px;
-            border: 1px solid rgba(255,255,255,0.2);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
-            background-color: #1a1a2e; /* Заглушка, пока грузится */
-            display: block;
-        }
-
-        .photo-caption {
-            text-align: center;
-            font-size: 0.9em;
-            color: #00d2ff;
-            margin-bottom: 15px;
-            font-style: italic;
-        }
+        li::marker { color: #00ff88; }
 
         .nav-buttons { position: fixed; bottom: 20px; left: 0; width: 100%; display: flex; justify-content: center; gap: 20px; z-index: 9999; }
-        button { background: rgba(0, 210, 255, 0.8); border: 2px solid #00d2ff; color: #000000; padding: 12px 30px; font-size: 1.1em; border-radius: 30px; cursor: pointer; font-weight: bold; box-shadow: 0 0 15px rgba(0,210,255,0.5); transition: 0.3s; }
-        button:hover { background: #00d2ff; box-shadow: 0 0 25px rgba(0,210,255,0.9); }
+        button { background: rgba(0, 255, 136, 0.8); border: 2px solid #00ff88; color: #000000; padding: 12px 30px; font-size: 1.1em; border-radius: 30px; cursor: pointer; font-weight: bold; box-shadow: 0 0 15px rgba(0,255,136,0.5); transition: 0.3s; }
+        button:hover { background: #00ff88; box-shadow: 0 0 25px rgba(0,255,136,0.9); }
 
         @media (max-width: 768px) {
             .slide-container { justify-content: center; align-items: flex-start; padding-left: 0; padding-top: 20px; }
-            .slide { max-width: 90%; padding: 15px 20px; max-height: 65vh; }
+            .slide { max-width: 90%; padding: 15px 20px; max-height: 70vh; }
             h1 { font-size: 1.4em; } h2 { font-size: 1.2em; }
-            .slide-img { height: 150px; }
         }
     </style>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -84,57 +61,51 @@
         <div class="slide active">
             <h1>Голонасінні нашої місцевості</h1>
             <h2>Проєкт з біології</h2>
-            <p><b>Виконав:</b> учень 7-В класу<br><b>Маслов Максим</b></p>
-            <p>Дослідження різноманітності, життєвого циклу та значення голонасінних рослин на прикладі смт. Світле, м. Одеса.</p>
+            <p><b>Виконав:</b> учень 7-В класу<br><b>Коломейчук Дмитро</b></p>
+            <p>Дослідження різноманітності, життєвого циклу та значення голонасінних рослин на прикладі смт. Корсунці, Одеса.</p>
         </div>
 
         <!-- Слайд 2: Туя -->
         <div class="slide">
             <h2>Туя (Thuja)</h2>
-            <p><b>Місце:</b> смт. Світле, м. Одеса</p>
+            <p><b>Місце:</b> смт. Корсунці, Одеса</p>
             <ul>
                 <li>Вічнозелене хвойне дерево або кущ.</li>
                 <li>Листки у вигляді лусок.</li>
-                <li>Широко використовується для озеленення та живоплотів.</li>
+                <li>Широко використовується для озеленення та створення живоплотів.</li>
+                <li>Дуже популярна в ландшафтному дизайні нашого регіону.</li>
             </ul>
-            <!-- ВСТАВЬ СЮДА СВОЕ ФОТО ТУИ -->
-            <img src="tuya.jpg" class="slide-img" alt="Туя">
-            <div class="photo-caption">Туя біля будинку (смт. Світле)</div>
         </div>
 
-        <!-- Слайд 3: Ель -->
+        <!-- Слайд 3: Ялина -->
         <div class="slide">
             <h2>Ялина (Picea)</h2>
-            <p><b>Місце:</b> смт. Світле, м. Одеса</p>
+            <p><b>Місце:</b> смт. Корсунці, Одеса</p>
             <ul>
                 <li>Вічнозелене хвойне дерево з конусоподібною кроною.</li>
                 <li>Голки (хвоя) жорсткі, розташовані поодиноко.</li>
                 <li>Шишки звисають донизу.</li>
+                <li>Має велике значення для лісового господарства.</li>
             </ul>
-            <!-- ВСТАВЬ СЮДА СВОЕ ФОТО ЕЛИ -->
-            <img src="el.jpg" class="slide-img" alt="Ялина">
-            <div class="photo-caption">Ялина на подвір'ї (смт. Світле)</div>
         </div>
 
         <!-- Слайд 4: Тополь -->
         <div class="slide">
             <h2>Тополя (Populus)</h2>
-            <p><b>Місце:</b> смт. Світле, м. Одеса</p>
+            <p><b>Місце:</b> смт. Корсунці, Одеса</p>
             <ul>
                 <li>Листопадне дерево, яке часто росте поряд з хвойними.</li>
                 <li>Має характерну тріщинувату кору.</li>
-                <li>Використовується для озеленення та очищення повітря.</li>
+                <li>Швидко росте, використовується для озеленення.</li>
+                <li>Навесні утворює пух, який може викликати алергію.</li>
             </ul>
-            <!-- ВСТАВЬ СЮДА СВОЕ ФОТО ТОПОЛЯ -->
-            <img src="topol.jpg" class="slide-img" alt="Тополя">
-            <div class="photo-caption">Кора тополі (вулиця в смт. Світле)</div>
         </div>
 
         <!-- Слайд 5: Висновок -->
         <div class="slide">
             <h2>Висновок</h2>
-            <p>Голонасінні рослини є важливою частиною екосистеми нашої місцевості. Вони прикрашають вулиці, очищують повітря та забезпечують людство цінними ресурсами.</p>
-            <p style="text-align: center; margin-top: 20px; font-size: 1.5em; color: #00d2ff;"><b>Дякую за увагу!</b></p>
+            <p>Голонасінні рослини є важливою частиною екосистеми. Вони прикрашають наші вулиці, очищують повітря та забезпечують людство цінними ресурсами.</p>
+            <p style="text-align: center; margin-top: 20px; font-size: 1.5em; color: #00ff88;"><b>Дякую за увагу!</b></p>
         </div>
     </div>
 
@@ -144,7 +115,7 @@
     </div>
 
     <script>
-        // --- 3D СЦЕНА: КОСМОС И ЗЕМЛЯ ---
+        // --- 3D БИОЛОГИЧЕСКАЯ СЦЕНА ---
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
         const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
@@ -153,53 +124,115 @@
         renderer.setPixelRatio(window.devicePixelRatio);
         document.getElementById('canvas-container').appendChild(renderer.domElement);
 
-        const earthGroup = new THREE.Group();
-        const earthGeometry = new THREE.SphereGeometry(12, 64, 64);
-        const textureLoader = new THREE.TextureLoader();
-        const earthTexture = textureLoader.load('https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg');
-        
-        const earthMaterial = new THREE.MeshPhongMaterial({ map: earthTexture, bumpScale: 0.05, emissive: 0x111122 });
-        const earth = new THREE.Mesh(earthGeometry, earthMaterial);
-        
-        if (window.innerWidth > 768) {
-            earthGroup.position.x = 15;
-            earthGroup.position.y = 0;
-        } else {
-            earthGroup.position.x = 0;
-            earthGroup.position.y = -15; 
+        const bioGroup = new THREE.Group();
+        scene.add(bioGroup);
+
+        // 1. Ель
+        function createSpruce() {
+            const spruce = new THREE.Group();
+            const trunkGeo = new THREE.CylinderGeometry(0.2, 0.4, 2, 8);
+            const trunkMat = new THREE.MeshStandardMaterial({ color: 0x5c4033, roughness: 0.9 });
+            const trunk = new THREE.Mesh(trunkGeo, trunkMat);
+            trunk.position.y = 1;
+            spruce.add(trunk);
+            
+            const branchMat = new THREE.MeshStandardMaterial({ color: 0x1b5e20, roughness: 0.7 });
+            for(let i=0; i<3; i++) {
+                const branchGeo = new THREE.ConeGeometry(1.5 - i*0.4, 2, 8);
+                const branch = new THREE.Mesh(branchGeo, branchMat);
+                branch.position.y = 2 + i * 1.2;
+                spruce.add(branch);
+            }
+            return spruce;
         }
-        earthGroup.add(earth);
-        scene.add(earthGroup);
 
-        const starsGeometry = new THREE.BufferGeometry();
-        const starsCount = 4000;
-        const starsPos = new Float32Array(starsCount * 3);
-        for(let i = 0; i < starsCount * 3; i++) { starsPos[i] = (Math.random() - 0.5) * 300; }
-        starsGeometry.setAttribute('position', new THREE.BufferAttribute(starsPos, 3));
-        const starsMaterial = new THREE.PointsMaterial({ size: 0.4, color: 0xffffff, transparent: true, opacity: 0.8 });
-        const stars = new THREE.Points(starsGeometry, starsMaterial);
-        scene.add(stars);
+        // 2. Туя
+        function createThuja() {
+            const thuja = new THREE.Group();
+            const trunkGeo = new THREE.CylinderGeometry(0.15, 0.25, 1.5, 8);
+            const trunkMat = new THREE.MeshStandardMaterial({ color: 0x4a3b32 });
+            const trunk = new THREE.Mesh(trunkGeo, trunkMat);
+            trunk.position.y = 0.75;
+            thuja.add(trunk);
+            
+            const crownGeo = new THREE.ConeGeometry(0.8, 3.5, 8);
+            const crownMat = new THREE.MeshStandardMaterial({ color: 0x2e7d32 });
+            const crown = new THREE.Mesh(crownGeo, crownMat);
+            crown.position.y = 2.5;
+            thuja.add(crown);
+            return thuja;
+        }
 
-        scene.add(new THREE.AmbientLight(0x333344, 1.5)); 
-        const sunLight = new THREE.DirectionalLight(0xffffff, 2);
-        sunLight.position.set(20, 10, 20);
+        // 3. Тополь
+        function createPoplar() {
+            const poplar = new THREE.Group();
+            const trunkGeo = new THREE.CylinderGeometry(0.3, 0.5, 3, 8);
+            const trunkMat = new THREE.MeshStandardMaterial({ color: 0x6d4c41, roughness: 1 });
+            const trunk = new THREE.Mesh(trunkGeo, trunkMat);
+            trunk.position.y = 1.5;
+            poplar.add(trunk);
+
+            const crownGeo = new THREE.SphereGeometry(1.2, 8, 8);
+            const crownMat = new THREE.MeshStandardMaterial({ color: 0x388e3c, flatShading: true });
+            const crown = new THREE.Mesh(crownGeo, crownMat);
+            crown.position.y = 3.5;
+            poplar.add(crown);
+            return poplar;
+        }
+
+        const spruce = createSpruce();
+        spruce.position.set(-8, 0, -5);
+        
+        const thuja = createThuja();
+        thuja.position.set(6, 0, -3);
+        
+        const poplar = createPoplar();
+        poplar.position.set(-4, 0, -12);
+
+        bioGroup.add(spruce, thuja, poplar);
+
+        // 4. Летающие частицы (пыльца)
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particlesCount = 1000;
+        const posArray = new Float32Array(particlesCount * 3);
+        for(let i = 0; i < particlesCount * 3; i++) {
+            posArray[i] = (Math.random() - 0.5) * 40; 
+        }
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+        const particlesMaterial = new THREE.PointsMaterial({ size: 0.1, color: 0x00ff88, transparent: true, opacity: 0.6 });
+        const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+        scene.add(particlesMesh);
+
+        // Освещение
+        scene.add(new THREE.AmbientLight(0xffffff, 0.6)); 
+        const sunLight = new THREE.DirectionalLight(0xffffff, 1.5);
+        sunLight.position.set(10, 20, 10);
         scene.add(sunLight);
+        
+        const groundLight = new THREE.PointLight(0x00ff88, 2, 30);
+        groundLight.position.set(0, -5, 0);
+        scene.add(groundLight);
 
-        camera.position.z = 35;
+        camera.position.z = 15;
+        camera.position.y = 5;
 
+        // --- АНИМАЦИЯ ---
         function animate() {
             requestAnimationFrame(animate);
-            earth.rotation.y += 0.0015;
-            stars.rotation.y += 0.0001;
+            bioGroup.rotation.y += 0.002;
+            
+            spruce.rotation.z = Math.sin(Date.now() * 0.001) * 0.05;
+            thuja.rotation.z = Math.cos(Date.now() * 0.001) * 0.05;
+            poplar.rotation.z = Math.sin(Date.now() * 0.0015) * 0.05;
+
+            particlesMesh.rotation.y += 0.001;
 
             if (window.innerWidth > 768) {
-                camera.position.x = Math.sin(Date.now() * 0.0005) * 3; 
-                camera.position.y = Math.sin(Date.now() * 0.0003) * 2;  
+                camera.position.x = Math.sin(Date.now() * 0.0003) * 2; 
             } else {
-                camera.position.x = Math.sin(Date.now() * 0.0005) * 2;  
-                camera.position.y = Math.sin(Date.now() * 0.0003) * 2 + 5; 
+                camera.position.x = Math.sin(Date.now() * 0.0003) * 1; 
             }
-            camera.lookAt(0, 0, 0);
+            camera.lookAt(0, 3, 0);
             renderer.render(scene, camera);
         }
         animate();
